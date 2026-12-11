@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<KeePassFile>
+  <Meta><DatabaseName>Sample</DatabaseName></Meta>
+  <Root>
+    <Group>
+      <Name>Sample</Name>
+      <Group>
+        <Name>Banking</Name>
+        <Entry>
+          <String><Key>Title</Key><Value>Everyday bank</Value></String>
+          <String><Key>UserName</Key><Value>alex@example.com</Value></String>
+          <String><Key>Password</Key><Value ProtectInMemory="True">c0astal-Lamp-1</Value></String>
+          <String><Key>URL</Key><Value>https://everyday-bank.example/login</Value></String>
+          <String><Key>Notes</Key><Value>The card lives in the blue wallet.</Value></String>
+          <String><Key>otp</Key><Value>otpauth://totp/Everyday%20bank:alex@example.com?secret=JBSWY3DPEHPK3PXP&amp;issuer=Everyday%20bank&amp;algorithm=SHA1&amp;digits=6&amp;period=30</Value></String>
+          <String><Key>PIN</Key><Value>9031</Value></String>
+          <String><Key>Branch code</Key><Value>000-000</Value></String>
+          <Tags>joint</Tags>
+          <History>
+            <Entry>
+              <String><Key>Password</Key><Value>old-coastal-lamp</Value></String>
+              <Times><LastModificationTime>2024-03-03T00:00:00Z</LastModificationTime></Times>
+            </Entry>
+          </History>
+        </Entry>
+      </Group>
+      <Group>
+        <Name>Home</Name>
+        <Entry>
+          <String><Key>Title</Key><Value>Home server</Value></String>
+          <String><Key>Notes</Key><Value>A made-up key for the sample.</Value></String>
+          <String><Key>Private Key</Key><Value>-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+QyNTUxOQAAACBm/m5KaqeOWaghstuL1kscFOPiKn/cds/CU6H/tLY/qwAAAKDILVEoyC1R
+KAAAAAtzc2gtZWQyNTUxOQAAACBm/m5KaqeOWaghstuL1kscFOPiKn/cds/CU6H/tLY/qw
+AAAEDzMMG8fy+SjrkD8KPostk75kaUvKD4S9DLSz7oqoMgUWb+bkpqp45ZqCGy24vWSxwU
+4+Iqf9x2z8JTof+0tj+rAAAAGmZha2Utc2FtcGxlLW5vdC1hLXJlYWwta2V5AQID
+-----END OPENSSH PRIVATE KEY-----</Value></String>
+          <String><Key>Public Key</Key><Value>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGb+bkpqp45ZqCGy24vWSxwU4+Iqf9x2z8JTof+0tj+r fake-sample-not-a-real-key</Value></String>
+          <String><Key>Fingerprint</Key><Value>SHA256:ZzT0svn7Vt6otpv+M5sDZSAfXZ/6jVxp1siUAZDarhw</Value></String>
+        </Entry>
+      </Group>
+      <Group>
+        <Name>Recycle Bin</Name>
+        <Entry>
+          <String><Key>Title</Key><Value>Closed streaming account</Value></String>
+          <String><Key>Password</Key><Value>DELETED-ITEM-PASSWORD-SHOULD-NOT-APPEAR</Value></String>
+        </Entry>
+      </Group>
+    </Group>
+  </Root>
+</KeePassFile>

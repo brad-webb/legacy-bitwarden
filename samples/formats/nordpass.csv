@@ -1,0 +1,5 @@
+name,url,additional_urls,username,password,note,cardholdername,cardnumber,cvc,pin,expirydate,zipcode,folder,full_name,phone_number,email,address1,address2,city,country,state,type,custom_fields
+Everyday bank,https://everyday-bank.example/login,https://www.everyday-bank.example,alex@example.com,c0astal-Lamp-1,The card lives in the blue wallet.,,,,,,,Banking,,,,,,,,,password,"[{""name"": ""Branch code"", ""value"": ""000-000"", ""type"": ""text""}]"
+Everyday debit,,,,,,Alex Example,4111111111111111,123,9031,12/2028,2150,Money,,,,,,,,,credit_card,
+Alex Example,,,,,,,,,,,,Personal,Alex Example,0400 000 000,alex@example.com,12 Sample Street,,Parramatta,Australia,NSW,identity,
+Where important papers are,,,,,The will is in the blue folder.,,,,,,,Home,,,,,,,,,secure_note,

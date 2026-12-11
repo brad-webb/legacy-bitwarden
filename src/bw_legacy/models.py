@@ -49,6 +49,9 @@ class CustomField:
     value: str | None
     type: int = 0
     linked_id: int | None = None
+    # True when this line did not map onto a standard field. It is printed
+    # under "Other details" so the value is not dropped.
+    other: bool = False
 
 
 @dataclass
@@ -119,6 +122,7 @@ class Item:
     identity: Identity | None = None
     ssh_key: SshKey | None = None
     deleted: bool = False
+    origin: str = ""
 
 
 @dataclass
@@ -127,3 +131,6 @@ class Vault:
     collections: list[Collection]
     items: list[Item]
     kind: str  # "personal" or "organisation"
+    sources: list[str] = field(default_factory=lambda: ["Bitwarden"])
+    unlock_title: str = ""
+    unlock_help: str = ""

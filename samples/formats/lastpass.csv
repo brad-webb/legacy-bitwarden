@@ -1,0 +1,11 @@
+url,username,password,totp,extra,name,grouping,fav
+https://everyday-bank.example/login,alex@example.com,c0astal-Lamp-1,,The card lives in the blue wallet.,Everyday bank,Banking,0
+https://mail.example,alex@example.com,blue-parrot-19,,,Personal email,Email,0
+http://sn,,,,"NoteType:Credit Card
+Name on Card:Alex Example
+Type:Visa
+Number:4111111111111111
+Security Code:123
+Expiration Date:12/2028
+Rewards number:SAMPLE-0000",Everyday debit,Money,0
+http://sn,,,,The will is in the blue folder.,Where important papers are,Home,0

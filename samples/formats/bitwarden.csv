@@ -1,0 +1,3 @@
+folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp
+Banking,0,login,Everyday bank,The card lives in the blue wallet.,"PIN: 9031
+Branch code: 000-000",0,https://everyday-bank.example/login,alex@example.com,c0astal-Lamp-1,JBSWY3DPEHPK3PXP

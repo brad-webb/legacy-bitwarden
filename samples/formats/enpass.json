@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "title": "Everyday bank",
+      "note": "The card lives in the blue wallet.",
+      "category": "login",
+      "template_type": "login.default",
+      "folders": [
+        "Banking"
+      ],
+      "archived": 0,
+      "fields": [
+        {
+          "label": "Username",
+          "type": "username",
+          "value": "alex@example.com"
+        },
+        {
+          "label": "Password",
+          "type": "password",
+          "value": "c0astal-Lamp-1",
+          "sensitive": 1
+        },
+        {
+          "label": "URL",
+          "type": "url",
+          "value": "https://everyday-bank.example/login"
+        },
+        {
+          "label": "One-time code",
+          "type": "totp",
+          "value": "otpauth://totp/Everyday%20bank:alex@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Everyday%20bank&algorithm=SHA1&digits=6&period=30"
+        },
+        {
+          "label": "PIN",
+          "type": "pin",
+          "value": "9031",
+          "sensitive": 1
+        },
+        {
+          "label": "Branch code",
+          "type": "text",
+          "value": "000-000"
+        }
+      ]
+    },
+    {
+      "title": "Everyday debit",
+      "category": "creditcard",
+      "template_type": "creditcard.default",
+      "folders": [
+        "Money"
+      ],
+      "fields": [
+        {
+          "label": "Cardholder",
+          "type": "ccName",
+          "value": "Alex Example"
+        },
+        {
+          "label": "Number",
+          "type": "ccNumber",
+          "value": "4111111111111111"
+        },
+        {
+          "label": "CVV",
+          "type": "ccCvv",
+          "value": "123"
+        },
+        {
+          "label": "Expiry",
+          "type": "ccExpiry",
+          "value": "12/2028"
+        }
+      ]
+    },
+    {
+      "title": "Where important papers are",
+      "note": "The will is in the blue folder.",
+      "category": "note",
+      "folders": [
+        "Home"
+      ],
+      "fields": []
+    },
+    {
+      "title": "Closed streaming account",
+      "category": "login",
+      "trashed": 1,
+      "fields": [
+        {
+          "label": "Username",
+          "type": "username",
+          "value": "alex"
+        },
+        {
+          "label": "Password",
+          "type": "password",
+          "value": "DELETED-ITEM-PASSWORD-SHOULD-NOT-APPEAR"
+        }
+      ]
+    }
+  ]
+}

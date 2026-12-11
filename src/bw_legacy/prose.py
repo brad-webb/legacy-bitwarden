@@ -2,17 +2,37 @@
 
 from __future__ import annotations
 
+from bw_legacy.sources import phrase
 
-def cover_intro() -> str:
+
+def cover_intro(sources: list[str] | None = None) -> str:
+    names = [name for name in (sources or ["Bitwarden"]) if name] or ["Bitwarden"]
+    product = phrase(names)
+    if names == ["Bitwarden"]:
+        closing = (
+            "You can use this paper without opening the Bitwarden program. Bitwarden's "
+            "own master password is not in the list. Write it in the box if it should "
+            "be kept with this envelope."
+        )
+    elif len(names) == 1:
+        closing = (
+            f"These accounts were copied from {product}. You can use this paper without "
+            f"opening {product}. The password that unlocks it is not in the list. Write "
+            "it in the box if it should be kept with this envelope."
+        )
+    else:
+        closing = (
+            f"These accounts were copied from {product}. You can use this paper without "
+            "opening those programs. The passwords that unlock them are not in the list. "
+            "Write them in the box if they should be kept with this envelope."
+        )
     return (
         "This envelope is for my family or my executor. Please open it when I have "
         "died, or if I can no longer look after my own accounts.\n\n"
         "Each short block inside is one saved login, note, card, or identity. "
         "Lines that were empty have been left out. The next page explains how to "
         "read a password, and how a one-time code works.\n\n"
-        "You can use this paper without opening the Bitwarden program. Bitwarden's "
-        "own master password is not in the list. Write it in the box if it should "
-        "be kept with this envelope."
+        + closing
     )
 
 
@@ -42,14 +62,32 @@ def other_notes_help() -> str:
     )
 
 
-def howto_sections() -> list[tuple[str, str]]:
+def howto_sections(sources: list[str] | None = None) -> list[tuple[str, str]]:
+    names = [name for name in (sources or ["Bitwarden"]) if name] or ["Bitwarden"]
+    product = phrase(names)
+    if names == ["Bitwarden"]:
+        origin = (
+            "The program used here is called Bitwarden. This is a paper copy of what "
+            "it stored. You do not have to be good with computers. Take one line at a "
+            "time. You do not have to open Bitwarden first."
+        )
+    elif len(names) == 1:
+        origin = (
+            f"The accounts in this paper were copied from {product}. You do not have "
+            "to be good with computers. Take one line at a time. You do not have to "
+            f"open {product} first."
+        )
+    else:
+        origin = (
+            f"The accounts in this paper were copied from {product}. You do not have "
+            "to be good with computers. Take one line at a time. You do not have to "
+            "open those programs first."
+        )
     return [
         (
             "What this paper is",
             "A password manager is a program that remembers logins for websites, "
-            "email, banking, and so on. The program used here is called Bitwarden. "
-            "This is a paper copy of what it stored. You do not have to be good with "
-            "computers. Take one line at a time. You do not have to open Bitwarden first.",
+            "email, banking, and so on. " + origin,
         ),
         (
             "Find the account",

@@ -17,7 +17,6 @@ from bw_legacy.prose import (
     filtered_notice,
     howto_sections,
     index_intro,
-    master_password_help,
     other_notes_help,
     sample_banner,
 )
@@ -39,7 +38,7 @@ def render_html(document, dest) -> None:
         "</head>",
         "<body>",
         _cover(document),
-        _howto(),
+        _howto(document),
         _index(document),
         _entries(document),
         "</body>",
@@ -101,6 +100,7 @@ h3 {{ font-size: 11pt; margin: 0.7em 0 0.2em; color: #1b3a2f; }}
 .note, .mono, .blurb {{ font-size: 8.5pt; white-space: pre-wrap; overflow-wrap: anywhere; }}
 .mono {{ font-family: "LegacyMono", monospace; font-size: 7.5pt; }}
 .blurb {{ color: #5c564c; }}
+.section {{ font-weight: 700; font-size: 8pt; color: #14365c; margin: 4px 0 1px; }}
 .totp {{ display: flex; gap: 8px; align-items: flex-start; }}
 .qr {{ width: 68px; height: 68px; flex: 0 0 auto; }}
 .muted {{ color: #5c564c; font-size: 8.5pt; }}
@@ -139,13 +139,14 @@ def _cover(document) -> str:
     bits.append('<div class="info">')
     bits.append(f"<div><span>Prepared for</span> <b>{owner}</b></div>")
     bits.append(f"<div><span>Printed</span> <b>{html.escape(document.prepared_display)}</b></div>")
+    bits.append(f"<div><span>Saved in</span> <b>{html.escape(document.source_label)}</b></div>")
     bits.append(f"<div><span>This copy has</span> <b>{html.escape(_counts(document))}</b></div>")
     bits.append("</div>")
     if document.filtered:
         bits.append(f'<p class="banner">{html.escape(filtered_notice())}</p>')
-    bits.append(_paragraphs(cover_intro()))
-    bits.append("<h3>Master password</h3>")
-    bits.append(f'<p class="muted">{html.escape(master_password_help())}</p>')
+    bits.append(_paragraphs(cover_intro(document.sources)))
+    bits.append(f"<h3>{html.escape(document.unlock_title or 'Master password')}</h3>")
+    bits.append(f'<p class="muted">{html.escape(document.unlock_help)}</p>')
     bits.append('<div class="writein"></div>')
     bits.append("<h3>Other notes for my family</h3>")
     bits.append(f'<p class="muted">{html.escape(other_notes_help())}</p>')
@@ -155,9 +156,9 @@ def _cover(document) -> str:
     return "\n".join(bits)
 
 
-def _howto() -> str:
+def _howto(document) -> str:
     bits = ["<h2>How to use this document</h2>"]
-    for heading, body in howto_sections():
+    for heading, body in howto_sections(document.sources):
         bits.append(f"<h3>{html.escape(heading)}</h3>")
         bits.append(_paragraphs(body))
     bits.append('<div class="guide">')
@@ -246,6 +247,8 @@ def _row_html(row, show_qr: bool) -> str:
         )
     if row.style == "blurb":
         return f'<p class="blurb">{html.escape(row.value)}</p>'
+    if row.style == "section":
+        return f'<div class="section">{html.escape(row.label)}</div>'
     value_class = "mono" if row.style == "mono-line" else ""
     return (
         f'<div class="row"><span class="lab">{html.escape(row.label)}</span> '

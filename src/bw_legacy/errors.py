@@ -77,3 +77,17 @@ Bitwarden. Export again as File format ".json" (not ".json (Encrypted)").
 After you print, delete the unencrypted file:
   shred -u bitwarden-export.json
 """
+
+
+def refused_encrypted(product: str, how: str) -> str:
+    """Plain-English refusal for a password-protected export. No decryption."""
+    return (
+        f"This file is an encrypted or password-protected {product} export.\n\n"
+        "legacy-print does not decrypt files, and it never sends them anywhere.\n\n"
+        "A legacy printout has to be made from an unencrypted export. A file that "
+        "only opens with a password is no use to your family unless that password "
+        "is written down as well, and this program will not ask for it.\n\n"
+        f"{how.rstrip()}\n\n"
+        "That unencrypted file contains every secret in plain text. After you print, delete it:\n"
+        "  shred -u the-export-file\n"
+    )
