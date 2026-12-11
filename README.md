@@ -12,6 +12,33 @@ Scott Pape, the Barefoot Investor, calls that packet of papers a Fearless Folder
 
 The printout is meant for someone who may not know much about computers: a cover page, a plain-English guide, an index of names, and then the accounts themselves. Empty fields are left out. Passwords are set in a typewriter font so that `0` and `O`, and `1`, `l` and `I`, look different. A vault of about 500 logins comes out to a few dozen A4 pages, not a binder.
 
+## What you get
+
+A cover, a plain-English guide, and then the accounts. These pages are from the fictional sample, printed with the sample banner. Every secret on them is made up. Click a page to open it full size. The whole printout is the [sample PDF](docs/sample-legacy.pdf) (8 A4 pages).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/images/cover.png"><img src="docs/images/cover.png" alt="Cover page of the sample legacy document, with a banner that every secret is fictional" width="380"></a><br>
+<strong>Cover.</strong> Who it is for, the date, how many items, and blank boxes for the master password and any other notes.
+</td>
+<td width="50%" valign="top">
+<a href="docs/images/how-to-use.png"><img src="docs/images/how-to-use.png" alt="How to use this document, including a guide to characters that look alike" width="380"></a><br>
+<strong>How to use this document.</strong> What a username, a password, and a one-time code are, and which characters look alike.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/images/logins.png"><img src="docs/images/logins.png" alt="Sample logins with passwords and a scannable square for a one-time key" width="380"></a><br>
+<strong>Logins.</strong> Website, username, and password in a typewriter font, plus a one-time key and the square a phone can scan.
+</td>
+<td width="50%" valign="top">
+<a href="docs/images/cards-identities-notes.png"><img src="docs/images/cards-identities-notes.png" alt="Sample identity, a made-up test card, and secure notes" width="380"></a><br>
+<strong>Cards, identities, and notes.</strong> A name and address, a card, and longer notes such as where the papers are.
+</td>
+</tr>
+</table>
+
 ## This program stays on your computer
 
 **Nothing is sent anywhere.** `bw-legacy-print` does not open a network connection, does not phone home, and has no telemetry. It only reads the export file you name and writes the PDF (and, if you ask, an HTML file) you name.
@@ -156,7 +183,7 @@ shred -u bitwarden-export.json legacy.pdf
 
 ## Sample
 
-`samples/sample-bitwarden-export.json` is a fictional vault: logins, a long note, custom fields, a one-time key, a card, an identity, an SSH key, folders, and an item in the rubbish bin. Every secret in it is made up. The SSH key was generated for the sample and is not authorised anywhere. `samples/sample-legacy.pdf` is what the tool prints from it, with a banner that says so.
+`samples/sample-bitwarden-export.json` is a fictional vault: logins, a long note, custom fields, a one-time key, a card, an identity, an SSH key, folders, and an item in the rubbish bin. Every secret in it is made up. The SSH key was generated for the sample and is not authorised anywhere. `samples/sample-legacy.pdf` is what the tool prints from it, with a banner that says so. The pages in [What you get](#what-you-get) are rendered from that printout.
 
 ```bash
 bw-legacy-print samples/sample-bitwarden-export.json \
