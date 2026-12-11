@@ -1,8 +1,14 @@
 # legacy-bitwarden
 
-Turn a Bitwarden vault export into a short paper document for a legacy envelope. The command is `bw-legacy-print`.
+A printed list of your accounts and passwords, so your family can take care of your estate if you die. It is meant for a legacy envelope, with the will. The command is `bw-legacy-print`.
 
 Source: https://github.com/brad-webb/legacy-bitwarden
+
+## Why this exists
+
+This is for the people you leave behind. When you die, someone you love has to keep the household going and sort the estate. The point is to take the worry out of the "what the hell do I do now?" moment: they get a clear, printed list of your accounts and passwords they can actually use, without needing to be good with computers.
+
+Scott Pape, the Barefoot Investor, calls that packet of papers a Fearless Folder, and he explains it [in his own words](https://www.barefootinvestor.com/articles/im01ik1s2cg3e29mhwukabi3w7p5v4). It is a simple folder, on paper or on a computer, that holds what your family needs if you die unexpectedly: the will, powers of attorney, superannuation binding nominations, a list of bank accounts and investments, funeral wishes, a short letter, and the logins for email, bills, banking and social media. The checklist is in [*The Barefoot Investor for Families*](https://www.barefootinvestor.com/resources). This printout is the login list. It is designed to go in that folder, alongside the will and the other documents.
 
 The printout is meant for someone who may not know much about computers: a cover page, a plain-English guide, an index of names, and then the accounts themselves. Empty fields are left out. Passwords are set in a typewriter font so that `0` and `O`, and `1`, `l` and `I`, look different. A vault of about 500 logins comes out to a few dozen A4 pages, not a binder.
 
