@@ -1,6 +1,8 @@
-# bw-legacy-print
+# legacy-bitwarden
 
-Turn a Bitwarden vault export into a short paper document for a legacy envelope.
+Turn a Bitwarden vault export into a short paper document for a legacy envelope. The command is `bw-legacy-print`.
+
+Source: https://github.com/brad-webb/legacy-bitwarden
 
 The printout is meant for someone who may not know much about computers: a cover page, a plain-English guide, an index of names, and then the accounts themselves. Empty fields are left out. Passwords are set in a typewriter font so that `0` and `O`, and `1`, `l` and `I`, look different. A vault of about 500 logins comes out to a few dozen A4 pages, not a binder.
 
