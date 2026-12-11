@@ -1,7 +1,8 @@
-"""Command line for bw-legacy-print.
+"""Command line for legacy-print.
 
 The program reads a vault export from disk and writes a PDF (and, if you
-ask, an HTML file). It does not open a network connection.
+ask, an HTML file). It does not open a network connection. bw-legacy-print
+is the same command.
 """
 
 from __future__ import annotations
@@ -16,15 +17,21 @@ from bw_legacy import __version__
 from bw_legacy.document import Options, build_document
 from bw_legacy.errors import ExportError
 from bw_legacy.htmldoc import render_html
-from bw_legacy.parse import load_path
+from bw_legacy.ingest import load_exports
 from bw_legacy.pdfdoc import render_pdf
+from bw_legacy.sources import FORMAT_LIST
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
-    source = Path(args.file)
-    output = Path(args.output) if args.output else Path.cwd() / f"{source.stem}-legacy.pdf"
+    sources = [Path(name) for name in args.files]
+    if args.output:
+        output = Path(args.output)
+    elif len(sources) == 1:
+        output = Path.cwd() / f"{sources[0].stem}-legacy.pdf"
+    else:
+        output = Path.cwd() / "legacy.pdf"
     try:
         prepared = datetime.strptime(args.date, "%Y-%m-%d").date() if args.date else None
     except ValueError:
@@ -46,7 +53,8 @@ def main(argv: list[str] | None = None) -> int:
         sample_banner=args.sample_banner,
     )
     try:
-        vault = load_path(source)
+        chosen = None if args.format == "auto" else args.format
+        vault = load_exports(sources, fmt=chosen)
         document = build_document(vault, options)
         pages = render_pdf(document, output)
         if args.html:
@@ -66,28 +74,47 @@ def main(argv: list[str] | None = None) -> int:
         if document.omitted_count:
             print(f"Left out {document.omitted_count} items because of folder or name filters.")
         print("Unencrypted — delete the export and this PDF after printing, for example:")
-        print(f"  shred -u {shlex.quote(str(source))} {shlex.quote(str(output))}")
+        quoted = " ".join(shlex.quote(str(path)) for path in sources)
+        print(f"  shred -u {quoted} {shlex.quote(str(output))}")
     return 0
 
 
 def _parser() -> argparse.ArgumentParser:
+    prog = _prog_name()
     parser = argparse.ArgumentParser(
-        prog="bw-legacy-print",
+        prog=prog,
         description=(
-            "Turn a Bitwarden vault export into a compact paper document for a "
-            "legacy envelope. Reads an unencrypted JSON export (or a CSV export) "
-            "and writes a PDF. Nothing is sent over the network. There is no telemetry."
+            "Turn an unencrypted password-manager export into a compact paper "
+            "document for a legacy envelope. Reads Bitwarden, 1Password, LastPass, "
+            "Dashlane, Keeper, NordPass, Proton Pass, KeePass, RoboForm, Enpass, "
+            "Apple Passwords, and the browser password stores. Writes a PDF. "
+            "Nothing is sent over the network. There is no telemetry. "
+            "legacy-print and bw-legacy-print are the same command."
         ),
         epilog=(
             "examples:\n"
-            "  bw-legacy-print export.json -o legacy.pdf\n"
-            "  bw-legacy-print export.json -o legacy.pdf --owner \"Brad\" --html legacy.html\n"
-            "  bw-legacy-print export.json -o legacy.pdf --exclude-folder Work --exclude-name 'temp-*'\n"
-            "  bw-legacy-print export.json -o legacy.pdf --password-history --paper letter\n"
+            "  legacy-print export.json -o legacy.pdf\n"
+            "  legacy-print export.1pux -o legacy.pdf --owner \"Brad\" --html legacy.html\n"
+            "  legacy-print chrome.csv 1password.1pux -o legacy.pdf\n"
+            "  legacy-print passwords.csv --format edge -o legacy.pdf\n"
+            "  legacy-print export.json -o legacy.pdf --exclude-folder Work --exclude-name 'temp-*'\n"
+            f"\nformats:\n  auto, {FORMAT_LIST}\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("file", help="Unencrypted Bitwarden JSON (or CSV) export")
+    parser.add_argument(
+        "files",
+        nargs="+",
+        help="Unencrypted export files. Several files are merged into one document.",
+    )
+    parser.add_argument(
+        "--format",
+        default="auto",
+        help=(
+            "Which program the file came from, if it cannot be recognised. "
+            f"Default: auto. One of: auto, {FORMAT_LIST}."
+        ),
+    )
     parser.add_argument(
         "-o",
         "--output",
@@ -164,8 +191,15 @@ def _parser() -> argparse.ArgumentParser:
         help="Print a cover line saying the contents are fictional (for the bundled sample)",
     )
     parser.add_argument("--quiet", action="store_true", help="Do not print the confirmation")
-    parser.add_argument("--version", action="version", version=f"bw-legacy-print {__version__}")
+    parser.add_argument("--version", action="version", version=f"{prog} {__version__}")
     return parser
+
+
+def _prog_name() -> str:
+    stem = Path(sys.argv[0]).stem
+    if stem in {"legacy-print", "bw-legacy-print"}:
+        return stem
+    return "legacy-print"
 
 
 if __name__ == "__main__":

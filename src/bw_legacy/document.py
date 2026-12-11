@@ -20,6 +20,7 @@ from bw_legacy.models import (
     Vault,
 )
 from bw_legacy.secrets import is_grouped, lookalike_hint
+from bw_legacy.sources import phrase, unlock_for
 from bw_legacy.totp import TotpInfo, parse_totp
 from bw_legacy.websites import split_websites
 
@@ -97,6 +98,9 @@ class LegacyDocument:
     omitted_count: int
     filtered: bool
     source_label: str
+    sources: list[str]
+    unlock_title: str
+    unlock_help: str
     warnings: list[str]
 
     @property
@@ -156,7 +160,8 @@ def build_document(vault: Vault, options: Options | None = None) -> LegacyDocume
     order: list[str] = []
     for index, (item, names) in enumerate(kept):
         group_name, extras = _display_group(item, names, options)
-        entry = _entry(item, group_name, extras, options, index)
+        source_name = item.origin or (vault.sources[0] if vault.sources else "the password manager")
+        entry = _entry(item, group_name, extras, options, index, source_name)
         if group_name not in grouped:
             grouped[group_name] = []
             order.append(group_name)
@@ -168,7 +173,17 @@ def build_document(vault: Vault, options: Options | None = None) -> LegacyDocume
         Group(name=name, anchor=f"g{index:03d}", entries=grouped[name])
         for index, name in enumerate(order)
     ]
-    source = "organisation vault" if vault.kind == "organisation" else "personal vault"
+    sources = list(vault.sources) or ["Bitwarden"]
+    if sources == ["Bitwarden"] and vault.kind == "organisation":
+        source = "Bitwarden (an organisation vault)"
+    else:
+        source = phrase(sources)
+    unlock_title = vault.unlock_title
+    unlock_help = vault.unlock_help
+    if not unlock_help:
+        unlock_title, unlock_help = unlock_for(sources)
+    elif not unlock_title:
+        unlock_title = unlock_for(sources)[0]
     return LegacyDocument(
         owner=options.owner.strip(),
         prepared=prepared,
@@ -180,6 +195,9 @@ def build_document(vault: Vault, options: Options | None = None) -> LegacyDocume
         omitted_count=omitted,
         filtered=bool(options.include_folders or options.exclude_folders or options.exclude_names),
         source_label=source,
+        sources=sources,
+        unlock_title=unlock_title,
+        unlock_help=unlock_help,
         warnings=warnings,
     )
 
@@ -188,11 +206,18 @@ def human_date(value: date) -> str:
     return f"{value.day} {value.strftime('%B')} {value.year}"
 
 
-def _entry(item: Item, group_name: str, extras: list[str], options: Options, index: int) -> Entry:
+def _entry(
+    item: Item,
+    group_name: str,
+    extras: list[str],
+    options: Options,
+    index: int,
+    source_name: str,
+) -> Entry:
     domain, path, also = ("", "", [])
     if item.login and item.login.uris:
         domain, path, also = split_websites(item.login.uris)
-    rows = _rows(item, options, domain)
+    rows = _rows(item, options, domain, source_name)
     if extras:
         rows.append(DisplayRow("Also filed under", ", ".join(extras), "text"))
     kind = {LOGIN: "login", NOTE: "note", CARD: "card", IDENTITY: "identity", SSH: "ssh"}.get(
@@ -211,7 +236,7 @@ def _entry(item: Item, group_name: str, extras: list[str], options: Options, ind
     )
 
 
-def _rows(item: Item, options: Options, domain: str) -> list[DisplayRow]:
+def _rows(item: Item, options: Options, domain: str, source_name: str) -> list[DisplayRow]:
     if item.type == CARD and item.card:
         rows = _card_rows(item)
     elif item.type == IDENTITY and item.identity:
@@ -219,19 +244,23 @@ def _rows(item: Item, options: Options, domain: str) -> list[DisplayRow]:
     elif item.type == SSH and item.ssh_key:
         rows = _ssh_rows(item)
     else:
-        rows = _login_rows(item, options, domain)
-    rows.extend(_custom_rows(item))
+        rows = _login_rows(item, options, domain, source_name)
+    normal, others = _custom_rows(item)
+    rows.extend(normal)
     if options.show_history:
         rows.extend(_history_rows(item))
     if options.show_notes and item.notes:
         rows.append(DisplayRow("Notes", item.notes, "note"))
-    rows = [row for row in rows if row.value]
+    if others:
+        rows.append(DisplayRow("Other details", "", "section"))
+        rows.extend(others)
+    rows = [row for row in rows if row.value or row.style == "section"]
     if not rows:
         rows.append(DisplayRow("", "Nothing was saved for this item.", "blurb"))
     return rows
 
 
-def _login_rows(item: Item, options: Options, domain: str) -> list[DisplayRow]:
+def _login_rows(item: Item, options: Options, domain: str, source_name: str) -> list[DisplayRow]:
     rows: list[DisplayRow] = []
     login = item.login
     if login and login.username:
@@ -257,7 +286,7 @@ def _login_rows(item: Item, options: Options, domain: str) -> list[DisplayRow]:
             text = (
                 f"This account uses a passkey for {sites}. A passkey cannot be typed, "
                 "and no password was saved. A technical person would need the original "
-                "Bitwarden vault."
+                f"{source_name} export."
             )
         rows.append(DisplayRow("Passkey", text, "blurb"))
     return rows
@@ -332,8 +361,9 @@ def _ssh_rows(item: Item) -> list[DisplayRow]:
     return rows
 
 
-def _custom_rows(item: Item) -> list[DisplayRow]:
-    rows: list[DisplayRow] = []
+def _custom_rows(item: Item) -> tuple[list[DisplayRow], list[DisplayRow]]:
+    normal: list[DisplayRow] = []
+    others: list[DisplayRow] = []
     login = item.login
     for custom in item.fields:
         value = custom.value
@@ -356,12 +386,13 @@ def _custom_rows(item: Item) -> list[DisplayRow]:
             style = "secret"
         elif custom.type == 2:
             style = "text"
-        rows.append(DisplayRow(name, value, style))
+        target = others if custom.other else normal
+        target.append(DisplayRow(name, value, style))
         if style == "secret":
             hint = lookalike_hint(value)
             if hint and is_grouped(value):
-                rows.append(DisplayRow("", hint, "hint"))
-    return rows
+                target.append(DisplayRow("", hint, "hint"))
+    return normal, others
 
 
 def _history_rows(item: Item) -> list[DisplayRow]:

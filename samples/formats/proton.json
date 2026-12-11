@@ -1,0 +1,127 @@
+{
+  "userId": "user-sample-not-real",
+  "vaults": {
+    "share-sample": {
+      "name": "Personal",
+      "items": [
+        {
+          "itemId": "item-bank",
+          "state": 1,
+          "data": {
+            "type": "login",
+            "metadata": {
+              "name": "Everyday bank",
+              "note": "The card lives in the blue wallet."
+            },
+            "content": {
+              "username": "alex@example.com",
+              "password": "c0astal-Lamp-1",
+              "urls": [
+                "https://everyday-bank.example/login"
+              ],
+              "totpUri": "otpauth://totp/Everyday%20bank:alex@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Everyday%20bank&algorithm=SHA1&digits=6&period=30",
+              "passkeys": [
+                {
+                  "rpId": "everyday-bank.example",
+                  "userName": "alex@example.com",
+                  "privateKey": "DO-NOT-PRINT"
+                }
+              ]
+            },
+            "extraFields": [
+              {
+                "fieldName": "PIN",
+                "type": "hidden",
+                "data": {
+                  "content": "9031"
+                }
+              },
+              {
+                "fieldName": "Branch code",
+                "type": "text",
+                "data": {
+                  "content": "000-000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "itemId": "item-card",
+          "state": 1,
+          "data": {
+            "type": "creditCard",
+            "metadata": {
+              "name": "Everyday debit",
+              "note": ""
+            },
+            "content": {
+              "cardholderName": "Alex Example",
+              "cardType": "Visa",
+              "number": "4111111111111111",
+              "verificationNumber": "123",
+              "expirationDate": "12/2028",
+              "pin": "9031"
+            },
+            "extraFields": []
+          }
+        },
+        {
+          "itemId": "item-id",
+          "state": 1,
+          "data": {
+            "type": "identity",
+            "metadata": {
+              "name": "Alex Example",
+              "note": ""
+            },
+            "content": {
+              "firstName": "Alex",
+              "lastName": "Example",
+              "email": "alex@example.com",
+              "streetAddress": "12 Sample Street",
+              "city": "Parramatta",
+              "stateOrProvince": "NSW",
+              "zipOrPostalCode": "2150",
+              "countryOrRegion": "Australia",
+              "licenseNumber": "EX-0000"
+            },
+            "extraFields": []
+          }
+        },
+        {
+          "itemId": "item-note",
+          "state": 1,
+          "data": {
+            "type": "note",
+            "metadata": {
+              "name": "Where important papers are",
+              "note": "The will is in the blue folder."
+            },
+            "content": {},
+            "extraFields": []
+          }
+        },
+        {
+          "itemId": "item-gone",
+          "state": 2,
+          "data": {
+            "type": "login",
+            "metadata": {
+              "name": "Closed streaming account",
+              "note": ""
+            },
+            "content": {
+              "username": "alex",
+              "password": "DELETED-ITEM-PASSWORD-SHOULD-NOT-APPEAR",
+              "urls": [
+                "https://stream.example"
+              ]
+            },
+            "extraFields": []
+          }
+        }
+      ]
+    }
+  }
+}

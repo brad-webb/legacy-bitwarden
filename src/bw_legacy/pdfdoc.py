@@ -31,7 +31,6 @@ from bw_legacy.prose import (
     filtered_notice,
     howto_sections,
     index_intro,
-    master_password_help,
     other_notes_help,
     sample_banner,
 )
@@ -101,8 +100,8 @@ class _Template(BaseDocTemplate):
             filename,
             pagesize=pagesize,
             title="Legacy envelope — passwords and accounts",
-            author=legacy.owner or "bw-legacy-print",
-            creator="bw-legacy-print",
+            author=legacy.owner or "legacy-print",
+            creator="legacy-print",
             subject="Paper copy of a password manager vault",
             invariant=1,
         )
@@ -195,7 +194,7 @@ def _story(document, pagesize) -> list:
     story.extend(_cover(document, width))
     story.append(NextPageTemplate("body"))
     story.append(PageBreak())
-    story.extend(_howto(width))
+    story.extend(_howto(document))
     story.append(PageBreak())
     story.extend(_index(document, width))
     story.append(PageBreak())
@@ -218,6 +217,7 @@ def _cover(document, width) -> list:
     rows = [
         ("Prepared for", document.owner or "________________________"),
         ("Printed", document.prepared_display),
+        ("Saved in", document.source_label),
         ("This copy has", _counts(document)),
     ]
     flows.append(_InfoTable(rows, show_pages=True))
@@ -225,9 +225,9 @@ def _cover(document, width) -> list:
         flows.append(Spacer(1, 6))
         flows.append(_Banner(filtered_notice(), warn=True))
     flows.append(Spacer(1, 8))
-    flows.extend(_paragraphs(cover_intro(), size=9, leading=11.8))
+    flows.extend(_paragraphs(cover_intro(document.sources), size=9, leading=11.8))
     flows.append(Spacer(1, 8))
-    flows.append(_WriteIn("Master password", master_password_help(), 5))
+    flows.append(_WriteIn(document.unlock_title or "Master password", document.unlock_help, 5))
     flows.append(Spacer(1, 8))
     flows.append(_WriteIn("Other notes for my family", other_notes_help(), 6))
     flows.append(Spacer(1, 8))
@@ -235,10 +235,9 @@ def _cover(document, width) -> list:
     return flows
 
 
-def _howto(width) -> list:
-    del width
+def _howto(document) -> list:
     flows: list = [_Title("How to use this document", 16), Spacer(1, 4)]
-    for heading, body in howto_sections():
+    for heading, body in howto_sections(document.sources):
         flows.append(_Subhead(heading))
         flows.extend(_paragraphs(body, size=8.5, leading=10.8))
         flows.append(Spacer(1, 2))
@@ -413,6 +412,9 @@ def _entry_flows(entry, show_qr: bool) -> list:
             )
         elif style == "blurb":
             flows.append(Prose(row.value, font=SANS, size=7.5, leading=9.6, color=MUTED))
+        elif style == "section":
+            flows.append(Spacer(1, 2))
+            flows.append(Prose(row.label, font=SANS_BOLD, size=7.5, leading=9.5, color=NAVY))
     flows.append(_Hairline())
     return flows
 

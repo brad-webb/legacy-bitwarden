@@ -1,0 +1,2 @@
+url,username,password,httpRealm,formActionOrigin,guid,timeCreated,timeLastUsed,timePasswordChanged
+https://everyday-bank.example/login,alex@example.com,c0astal-Lamp-1,Sample realm,https://everyday-bank.example/signin,guid-sample-not-real,1700000000000,1700000000000,1700000000000

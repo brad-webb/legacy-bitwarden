@@ -1,0 +1,58 @@
+{
+  "records": [
+    {
+      "title": "Everyday bank",
+      "$type": "login",
+      "login": "alex@example.com",
+      "password": "c0astal-Lamp-1",
+      "login_url": "https://everyday-bank.example/login",
+      "notes": "The card lives in the blue wallet.",
+      "folders": [
+        {
+          "folder": "Banking"
+        }
+      ],
+      "custom_fields": {
+        "PIN": "9031",
+        "$oneTimeCode": "otpauth://totp/Everyday%20bank:alex@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Everyday%20bank&algorithm=SHA1&digits=6&period=30",
+        "Branch code": "000-000"
+      }
+    },
+    {
+      "title": "Everyday debit",
+      "$type": "bankCard",
+      "cardholderName": "Alex Example",
+      "cardNumber": "4111111111111111",
+      "cardExpirationDate": "12/2028",
+      "cardSecurityCode": "123",
+      "folders": [
+        {
+          "folder": "Money"
+        }
+      ]
+    },
+    {
+      "title": "Alex Example",
+      "$type": "address",
+      "firstName": "Alex",
+      "lastName": "Example",
+      "address1": "12 Sample Street",
+      "city": "Parramatta",
+      "state": "NSW",
+      "zip": "2150",
+      "country": "Australia",
+      "email": "alex@example.com"
+    },
+    {
+      "title": "Where important papers are",
+      "$type": "encryptedNotes",
+      "notes": "The will is in the blue folder.",
+      "folders": [
+        {
+          "shared_folder": "Family",
+          "folder": "Home"
+        }
+      ]
+    }
+  ]
+}

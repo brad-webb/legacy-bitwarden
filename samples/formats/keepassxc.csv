@@ -1,0 +1,2 @@
+Group,Title,Username,Password,URL,Notes,TOTP,Icon,Last Modified,Created
+Banking,Everyday bank,alex@example.com,c0astal-Lamp-1,https://everyday-bank.example/login,The card lives in the blue wallet.,otpauth://totp/Everyday%20bank:alex@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Everyday%20bank&algorithm=SHA1&digits=6&period=30,0,2024-03-03T00:00:00Z,2020-01-01T00:00:00Z

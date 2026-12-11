@@ -1,7 +1,7 @@
 [project]
 name = "bw-legacy-print"
-version = "1.0.0"
-description = "Turn a Bitwarden vault export into a compact paper legacy document"
+version = "1.1.0"
+description = "Turn a password-manager export into a compact paper legacy document"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -19,6 +19,7 @@ Homepage = "https://github.com/brad-webb/legacy-bitwarden"
 Repository = "https://github.com/brad-webb/legacy-bitwarden"
 
 [project.scripts]
+legacy-print = "bw_legacy.cli:main"
 bw-legacy-print = "bw_legacy.cli:main"
 
 [build-system]
