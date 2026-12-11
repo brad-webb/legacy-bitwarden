@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# Real vault exports. The sample under samples/ is fictional and is kept.
+bitwarden_export*.json
+bitwarden-export*.json
+/legacy.pdf
+/legacy.html
+samples/*.html

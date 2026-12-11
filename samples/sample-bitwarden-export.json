@@ -1,0 +1,1169 @@
+{
+  "encrypted": false,
+  "passwordProtected": false,
+  "folders": [
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-banking",
+      "name": "Banking"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-email",
+      "name": "Email"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-government",
+      "name": "Government"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-home",
+      "name": "Home"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-health",
+      "name": "Health"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-money",
+      "name": "Money"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-shopping",
+      "name": "Shopping"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-work",
+      "name": "Work"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-travel",
+      "name": "Travel"
+    },
+    {
+      "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-personal",
+      "name": "Personal"
+    }
+  ],
+  "items": [
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-banking",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Everyday bank",
+      "notes": "Debit card is in the blue wallet. The branch is Parramatta.",
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Account number",
+          "value": "0123456789",
+          "type": 1,
+          "linkedId": null
+        },
+        {
+          "name": "PIN",
+          "value": "9031",
+          "type": 1,
+          "linkedId": null
+        },
+        {
+          "name": "Paperless statements",
+          "value": "true",
+          "type": 2,
+          "linkedId": null
+        },
+        {
+          "name": "",
+          "value": "",
+          "type": 0,
+          "linkedId": null
+        },
+        {
+          "name": "Nickname",
+          "value": "",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://everyday-bank.example/login"
+          },
+          {
+            "match": null,
+            "uri": "https://www.everyday-bank.example/app"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "c0astal-Lamp-1",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-banking",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Savings",
+      "notes": "This one is for the rainy-day money. Leave it alone unless the everyday account is empty.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://everyday-bank.example/savings"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "savings-horse-staple",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-banking",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Credit card login",
+      "notes": "The card itself is listed under Personal.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://cards.everyday-bank.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "Card-Portal-2026",
+        "totp": "JBSWY3DPEHPK3PXP",
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-banking",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Home loan",
+      "notes": "Offset account is the everyday bank account. The repayments come out on the 15th.",
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Loan number",
+          "value": "HL-44021",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://homeloan.everyday-bank.example"
+          }
+        ],
+        "username": "alex.example",
+        "password": "offset-account-lamp",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-email",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Personal email",
+      "notes": "This is the address banks and government sites send mail to. Keep it.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://mail.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "correct-horse-battery-staple",
+        "totp": "otpauth://totp/Mail:alex@example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Mail&algorithm=SHA1&digits=6&period=30",
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-email",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Family email",
+      "notes": "Jordan knows this one too. It is used for school newsletters.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://mail.example"
+          }
+        ],
+        "username": "family@example.com",
+        "password": "shared-inbox-example",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-government",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Tax office",
+      "notes": "Linked to the personal email. The tax file number is on the identity page.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://taxoffice.example/login?token=SECRETTOKEN-IN-URL"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "tax-folder-harbour",
+        "totp": "KRSXG5CTMVRXEZLUKN2XEZJO",
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-health",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Health fund",
+      "notes": null,
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Member number",
+          "value": "HF00991",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://healthfund.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "healthy-parrot-example",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-government",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Services account",
+      "notes": "Driver licence renewals and the car registration.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://services.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "service-nsw-sample",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-home",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Electricity",
+      "notes": "Bills are paperless. They arrive at the personal email.",
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Account number",
+          "value": "E-100200",
+          "type": 1,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://power.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "kettle-and-lamp",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-home",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Home internet",
+      "notes": "The modem is in the hall cupboard. The Wi-Fi password is the Lounge Wi-Fi item.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://internet.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "Nbn-Router-Example-88",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-home",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Council rates",
+      "notes": null,
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Assessment number",
+          "value": "445566",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://council.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "rates-sample-street",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-home",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Lounge Wi-Fi",
+      "notes": "The network name is ExampleHouse. The password has two spaces in it.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "http://192.168.1.1"
+          }
+        ],
+        "username": "admin",
+        "password": "blue parrot 19",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-health",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Family doctor",
+      "notes": "Dr Example, 14 Sample Street, Parramatta. Phone 02 0000 0000. Medicare card is in the blue wallet.",
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Patient number",
+          "value": "P-19",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://clinic.example"
+          }
+        ],
+        "username": null,
+        "password": null,
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-health",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Chemist",
+      "notes": null,
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://chemist.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "script-repeat-example",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-shopping",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Groceries",
+      "notes": null,
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://groceries.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "weekly-shop-example",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": [
+        {
+          "lastUsedDate": "2024-03-03T01:00:00.000Z",
+          "password": "OLD-PASSWORD-SHOULD-BE-HIDDEN-BY-DEFAULT"
+        },
+        {
+          "lastUsedDate": "2022-11-01T01:00:00.000Z",
+          "password": "even-older-cart"
+        }
+      ],
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-shopping",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Online shop",
+      "notes": null,
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://shop.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "fresh-cart-2026",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-money",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Superannuation",
+      "notes": "The fund is Example Super. Statements are emailed.",
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Member login",
+          "value": null,
+          "type": 3,
+          "linkedId": 100
+        },
+        {
+          "name": "Member number",
+          "value": "SUP-3001",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://superfund.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "super-sample-fund",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-work",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Work email",
+      "notes": null,
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://work.example/mail"
+          }
+        ],
+        "username": "alex.example",
+        "password": "work-inbox-sample",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-work",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Work VPN",
+      "notes": "Only needed for the work laptop.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://vpn.work.example"
+          }
+        ],
+        "username": "alex.example",
+        "password": "Q7x9mK2pL0nR8tW3!OqI1",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-work",
+      "type": 5,
+      "reprompt": 0,
+      "name": "Home server",
+      "notes": "The little computer in the study cupboard. The comment on the key says it is a fake sample.",
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": {
+        "privateKey": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACBm/m5KaqeOWaghstuL1kscFOPiKn/cds/CU6H/tLY/qwAAAKDILVEoyC1R\nKAAAAAtzc2gtZWQyNTUxOQAAACBm/m5KaqeOWaghstuL1kscFOPiKn/cds/CU6H/tLY/qw\nAAAEDzMMG8fy+SjrkD8KPostk75kaUvKD4S9DLSz7oqoMgUWb+bkpqp45ZqCGy24vWSxwU\n4+Iqf9x2z8JTof+0tj+rAAAAGmZha2Utc2FtcGxlLW5vdC1hLXJlYWwta2V5AQID\n-----END OPENSSH PRIVATE KEY-----\n",
+        "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGb+bkpqp45ZqCGy24vWSxwU4+Iqf9x2z8JTof+0tj+r fake-sample-not-a-real-key",
+        "keyFingerprint": "SHA256:ZzT0svn7Vt6otpv+M5sDZSAfXZ/6jVxp1siUAZDarhw"
+      },
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-travel",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Airline points",
+      "notes": null,
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Membership number",
+          "value": "EX123456",
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://airline.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "window-seat-example",
+        "totp": "MFRGGZDFMZTWQ2LK",
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-personal",
+      "type": 4,
+      "reprompt": 0,
+      "name": "Alex Example",
+      "notes": null,
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": null,
+      "card": null,
+      "identity": {
+        "title": "Mx",
+        "firstName": "Alex",
+        "middleName": "Jane",
+        "lastName": "Example",
+        "address1": "12 Sample Street",
+        "address2": null,
+        "address3": null,
+        "city": "Parramatta",
+        "state": "NSW",
+        "postalCode": "2150",
+        "country": "Australia",
+        "company": null,
+        "email": "alex@example.com",
+        "phone": "0400 000 000",
+        "ssn": "000 000 000",
+        "username": "alex@example.com",
+        "passportNumber": "PA0000000",
+        "licenseNumber": "EXAMPLE12345"
+      },
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-personal",
+      "type": 3,
+      "reprompt": 0,
+      "name": "Everyday debit",
+      "notes": "This is a made-up test card number, not a real card.",
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": null,
+      "card": {
+        "cardholderName": "Alex Example",
+        "brand": "Visa",
+        "number": "4111111111111111",
+        "expMonth": "4",
+        "expYear": "2028",
+        "code": "123"
+      },
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-personal",
+      "type": 2,
+      "reprompt": 0,
+      "name": "Where important papers are",
+      "notes": "The will is in the blue folder, second drawer of the filing cabinet in the study. The solicitor is Sam Example at Example Legal, 8 Sample Street, Parramatta NSW 2150. Phone 02 0000 0000. The executor is Jordan Example (0400 000 001).\n\nThe house title, the rates notices, and last year's tax return are in the same drawer, behind the will. The spare house key is in the tin on the top shelf of the hall cupboard. The car is registered to Alex Example. The registration papers are in the glove box.\n\nIf a website asks for a recovery code that is not printed on its own line, this one belongs to the personal email account. Type it as one block with no spaces:\nABCD-EFGH-IJKL-MNOP-QRST-UVWX\n\nThe computer in the study is the one that has Bitwarden on it. Please do not throw the computer away until someone has copied the photos off it.",
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": {
+        "type": 0
+      },
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-personal",
+      "type": 2,
+      "reprompt": 0,
+      "name": "Solicitor and the will",
+      "notes": "Call Sam Example at Example Legal before you do anything with the house. The will names Jordan Example as executor. A copy of the will is also with the solicitor. Do not rely on an old photocopy in the kitchen drawer.",
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": {
+        "type": 0
+      },
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-personal",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Phone account",
+      "notes": "Used for the phone and the photos.",
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [
+          {
+            "credentialId": "FAKE-CREDENTIAL-NOT-A-KEY",
+            "keyValue": "THIS-PRIVATE-KEY-MATERIAL-MUST-NOT-BE-PRINTED",
+            "rpId": "phone-account.example",
+            "rpName": "Phone account",
+            "userName": "alex@example.com"
+          }
+        ],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://phone-account.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "phone-account-sample",
+        "totp": "JBSWY3DPEHPK3PXP",
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-shopping",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Old forum",
+      "notes": null,
+      "favorite": false,
+      "fields": [
+        {
+          "name": "Rank",
+          "value": null,
+          "type": 0,
+          "linkedId": null
+        }
+      ],
+      "login": {
+        "uris": [
+          {
+            "match": null,
+            "uri": ""
+          }
+        ],
+        "username": null,
+        "password": "",
+        "totp": null,
+        "fido2Credentials": []
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": null,
+      "type": 2,
+      "reprompt": 0,
+      "name": "Shed alarm",
+      "notes": "The code is 2580. The keypad is inside the back door, on the left.",
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": {
+        "type": 0
+      },
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": null,
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": null,
+      "type": 2,
+      "reprompt": 0,
+      "name": "Neighbour's spare key",
+      "notes": "The spare key to next door is under the pot by their side gate. Ask before using it.",
+      "favorite": false,
+      "fields": [],
+      "login": null,
+      "secureNote": {
+        "type": 0
+      },
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    },
+    {
+      "passwordHistory": null,
+      "revisionDate": "2019-08-07T06:05:04.003Z",
+      "creationDate": "2020-01-15T00:00:00.000Z",
+      "deletedDate": "2023-01-01T00:00:00.000Z",
+      "object": "item",
+      "id": "11111111-2222-3333-4444-555555555555",
+      "organizationId": null,
+      "folderId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee-shopping",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Closed streaming account",
+      "notes": null,
+      "favorite": false,
+      "fields": [],
+      "login": {
+        "fido2Credentials": [],
+        "uris": [
+          {
+            "match": null,
+            "uri": "https://closed.example"
+          }
+        ],
+        "username": "alex@example.com",
+        "password": "DELETED-ITEM-PASSWORD-SHOULD-NOT-APPEAR",
+        "totp": null,
+        "passwordRevisionDate": null
+      },
+      "secureNote": null,
+      "card": null,
+      "identity": null,
+      "sshKey": null,
+      "collectionIds": null
+    }
+  ]
+}
